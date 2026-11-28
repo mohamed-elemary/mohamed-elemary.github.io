@@ -1,0 +1,21 @@
+name: sync-site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy site files
+        run: |
+          B=https://mohamedelemary.surge.sh
+          mkdir -p img/work
+          curl -fsSL $B/ -o index.html
+          for f in $(grep -oE 'src="img/[^"]+"' index.html | sed 's/src="//;s/"//' | sort -u); do curl -fsSL $B/$f -o $f; done
+          touch .nojekyll
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add portfolio site (test copy)" || true
+          git push
