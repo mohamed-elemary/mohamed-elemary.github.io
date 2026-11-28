@@ -12,7 +12,7 @@ jobs:
           B=https://mohamedelemary.surge.sh
           mkdir -p img/work
           curl -fsSL $B/ -o index.html
-          for f in $(grep -oE 'src="img/[^"]+"' index.html | sed 's/src="//;s/"//' | sort -u); do curl -fsSL $B/$f -o $f; done
+          for f in $(grep -oE 'img/[A-Za-z0-9_./-]+[.]webp' index.html | sort -u); do curl -fsSL $B/$f -o $f; done
           touch .nojekyll
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
